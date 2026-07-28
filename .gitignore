@@ -72,3 +72,6 @@ uploads/
 
 # Ignore generated reports
 reports/
+
+database/
+repositories/
