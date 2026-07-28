@@ -1,0 +1,74 @@
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Environment variables
+.env
+.env.*
+
+# Python build files
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Packaging
+*.whl
+
+# Test & coverage reports
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE files
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# SQLite databases
+*.sqlite3
+*.db
+
+# Temporary files
+*.tmp
+*.temp
+
+# Type checker cache
+.pyre/
+
+# PyInstaller
+*.spec
+
+# Local configuration
+config.local.py
+
+# Secrets
+secrets.json
+credentials.json
+
+# ChromaDB (if using local vector DB)
+chroma_db/
+
+# Ignore uploaded files
+uploads/
+
+# Ignore generated reports
+reports/
