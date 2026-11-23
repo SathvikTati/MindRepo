@@ -1,57 +1,30 @@
+"""Finds indexable files inside a repository."""
+
+from __future__ import annotations
+
 from pathlib import Path
+from typing import List
+
+from repomind.languages import IGNORED_DIRECTORIES, IGNORED_FILENAMES, is_supported
 
 
 class RepositoryReader:
+    """Walks a repository and returns indexable file paths."""
 
-    def __init__(self):
+    def __init__(self) -> None:
+        self.ignored_dirs = IGNORED_DIRECTORIES
+        self.ignored_files = IGNORED_FILENAMES
 
-        self.ignored_dirs = {
-            ".git",
-            "node_modules",
-            "__pycache__",
-            "venv",
-            ".venv",
-            "dist",
-            "build",
-        }
-
-        self.ignored_files = {
-            "package-lock.json",
-            "yarn.lock",
-            "pnpm-lock.yaml",
-            "poetry.lock",
-            "Cargo.lock",
-            "composer.lock",
-            ".DS_Store",
-        }
-
-        self.supported_extensions = {
-            ".py",
-            ".js",
-            ".ts",
-            ".java",
-            ".go",
-            ".rs",
-            ".md",
-            ".json",
-            ".yaml",
-            ".yml",
-            ".toml",
-        }
-
-    def read(self, repository_path: Path):
-
+    def read(self, repository_path: Path) -> List[Path]:
+        """Return every indexable file under the repository."""
         files = []
 
-        for file in repository_path.rglob("*"):
-
+        for file in sorted(repository_path.rglob("*")):
             if any(part in self.ignored_dirs for part in file.parts):
                 continue
-
             if file.name in self.ignored_files:
                 continue
-
-            if file.is_file() and file.suffix in self.supported_extensions:
+            if file.is_file() and is_supported(file):
                 files.append(file)
 
         return files

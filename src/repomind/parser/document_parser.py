@@ -1,46 +1,39 @@
-from pathlib import Path
+"""Reads files into Document objects."""
 
+from __future__ import annotations
+
+from pathlib import Path
+from typing import List
+
+from repomind.languages import language_for
 from repomind.models.document import Document
 
 
 class DocumentParser:
+    """Turns file paths into documents tagged with their repository."""
 
-    EXTENSIONS = {
-        ".py": "python",
-        ".js": "javascript",
-        ".ts": "typescript",
-        ".java": "java",
-        ".go": "go",
-        ".rs": "rust",
-        ".md": "markdown",
-        ".json": "json",
-        ".yaml": "yaml",
-        ".yml": "yaml",
-        ".toml": "toml"
-    }
+    def parse(self, path: Path, repository_root: Path) -> Document:
+        """Parse one file; repo name and stored path derive from the root."""
+        root = repository_root.resolve()
+        resolved = path.resolve()
 
-    def get_language(self, path: Path):
-        return self.EXTENSIONS.get(path.suffix, "text")
-    
-    def parse(self, path: Path) -> Document:
-        content = path.read_text(encoding="utf-8", errors="ignore")
+        try:
+            relative = resolved.relative_to(root)
+        except ValueError as exc:
+            raise ValueError(f"{path} is not inside repository {repository_root}") from exc
 
         return Document(
-            path=path,
-            language=self.get_language(path),
-            content=content,
+            path=relative,
+            language=language_for(resolved),
+            content=resolved.read_text(encoding="utf-8", errors="ignore"),
             metadata={
-                "repo": path.parts[1],
-                "extension": path.suffix,
-                "filename": path.name,
-                "size": path.stat().st_size,
-            }
+                "repo": root.name,
+                "extension": resolved.suffix,
+                "filename": resolved.name,
+                "size": resolved.stat().st_size,
+            },
         )
-    
-    def parse_many(self, files: list[Path]) -> list[Document]:
-        documents = []
 
-        for file in files:
-            documents.append(self.parse(file))
-
-        return documents
+    def parse_many(self, files: List[Path], repository_root: Path) -> List[Document]:
+        """Parse many files from the same repository."""
+        return [self.parse(file, repository_root) for file in files]

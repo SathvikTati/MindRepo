@@ -1,0 +1,16 @@
+typer
+rich
+questionary
+gitpython
+chromadb
+pydantic
+python-dotenv
+langchain-core
+langchain-ollama
+langchain-openai
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http
+
+# Optional: only needed to run the Phoenix UI locally.
+arize-phoenix
